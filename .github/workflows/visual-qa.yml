@@ -35,7 +35,11 @@ jobs:
                   errors=[]
                   page.on('pageerror',lambda error:errors.append(str(error)))
                   page.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded',timeout=30000)
-                  page.locator('.film-media').wait_for()
+                  page.locator('.workflow-stage.drawn').wait_for()
+                  assert page.get_by_role('button',name='Play motion').is_visible()
+                  page.get_by_role('button',name='Creator Runbook',exact=True).click()
+                  assert 'Reviewed cut' in page.locator('#flow-caption').inner_text()
+                  page.get_by_role('button',name='Kancha PM',exact=True).click()
                   # Make below-the-fold images load before asserting they exist.
                   page.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(e => e.loading='eager')")
                   page.wait_for_function("Array.from(document.images).filter(e => e.getAttribute('src')?.startsWith('images/')).every(e => e.complete && e.naturalWidth > 0)",timeout=20000)
@@ -48,7 +52,7 @@ jobs:
                       width:innerWidth,
                       documentWidth:document.documentElement.scrollWidth,
                       hero:b('.hero'),
-                      video:b('.hero-film'),
+                      study:b('.system-preview'),
                       firstProject:b('.case'),
                       images:[...document.querySelectorAll('img[src^="images/"]')].map(e=>({src:e.getAttribute('src'),loaded:e.complete&&e.naturalWidth>0,fit:getComputedStyle(e).objectFit})),
                       cssLoaded:getComputedStyle(document.body).fontFamily.includes('Archivo'),
@@ -57,8 +61,8 @@ jobs:
                   }""")
                   print(label,json.dumps(info),flush=True)
                   assert info['documentWidth']<=w+2, f'horizontal overflow at {label}'
-                  assert info['video']['width']>150,'video not displayed'
-                  assert info['video']['top']<h*.70, f'video below initial focus at {label}'
+                  assert info['study']['width']>150,'workflow study not displayed'
+                  assert info['study']['top']<h*.70, f'workflow study below initial focus at {label}'
                   assert all(x['loaded'] for x in info['images']),f'local image failed to load at {label}'
                   assert all(x['fit']=='contain' for x in info['images'] if ('preview.png' in x['src'] or 'maaz-hero' in x['src'])),'image fit mismatch'
                   assert info['cssLoaded'],f'CSS not loaded at {label}'
