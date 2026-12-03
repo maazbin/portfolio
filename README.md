@@ -6,7 +6,7 @@ I build AI systems and Python backends, and take ownership of the architecture a
 
 ## Recently built
 
-- **[Creator Runbook](https://github.com/maazbin/creator-runbook#browse-the-content-library)** takes a coding agent from a sourced brief to a finished film and platform-specific releases. The portfolio features a frame from its Last Train animation and links to the local studio walkthrough. The project incorporates the earlier [Filmcraft](https://github.com/maazbin/filmcraft-skill) scripting and directing workflow.
+- **[Creator Runbook](https://github.com/maazbin/creator-runbook#open-your-production-studio)** takes a coding agent from a sourced brief to a finished film and platform-specific releases. The portfolio shows the Making Yarmuk studio at delivery, with six releases across video, text and carousel formats. The project incorporates the earlier [Filmcraft](https://github.com/maazbin/filmcraft-skill) scripting and directing workflow.
 - **[Kancha PM](https://github.com/maazbin/kancha-pm)** connects a developer’s Jira issues, GitHub reviews and handoffs in a local project desk.
 - **[JobPilot](https://github.com/maazbin/jobpilot)** gives coding agents browser tools, persistent application history and records of failed steps.
 
