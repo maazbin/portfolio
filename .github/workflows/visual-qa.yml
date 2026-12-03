@@ -43,6 +43,7 @@ jobs:
                   # Make below-the-fold images load before asserting they exist.
                   page.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(e => e.loading='eager')")
                   page.wait_for_function("Array.from(document.images).filter(e => e.getAttribute('src')?.startsWith('images/')).every(e => e.complete && e.naturalWidth > 0)",timeout=20000)
+                  page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
                   page.screenshot(path=str(out/(label+'.png')),full_page=True,animations='disabled')
                   info=page.evaluate("""() => {
                     const sel=x=>document.querySelector(x);
@@ -53,6 +54,8 @@ jobs:
                       documentWidth:document.documentElement.scrollWidth,
                       hero:b('.hero'),
                       study:b('.system-preview'),
+                      intro:b('.intro-video'),
+                      headline:b('h1'),
                       firstProject:b('.case'),
                       images:[...document.querySelectorAll('img[src^="images/"]')].map(e=>({src:e.getAttribute('src'),loaded:e.complete&&e.naturalWidth>0,fit:getComputedStyle(e).objectFit})),
                       cssLoaded:getComputedStyle(document.body).fontFamily.includes('Archivo'),
@@ -62,7 +65,10 @@ jobs:
                   print(label,json.dumps(info),flush=True)
                   assert info['documentWidth']<=w+2, f'horizontal overflow at {label}'
                   assert info['study']['width']>150,'workflow study not displayed'
-                  assert info['study']['top']<h*.70, f'workflow study below initial focus at {label}'
+                  assert info['intro']['top']<h*.70 and info['intro']['top']<info['study']['top'], f'intro below initial focus at {label}'
+                  if label=='mobile': assert info['intro']['top']<info['headline']['top']
+                  page.locator('[data-intro-play]').click()
+                  assert 'youtube-nocookie.com/embed/WBjUWPSJlfQ' in page.locator('.intro-player iframe').get_attribute('src')
                   assert all(x['loaded'] for x in info['images']),f'local image failed to load at {label}'
                   assert all(x['fit']=='contain' for x in info['images'] if ('preview.png' in x['src'] or 'maaz-hero' in x['src'])),'image fit mismatch'
                   assert info['cssLoaded'],f'CSS not loaded at {label}'
