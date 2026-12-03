@@ -6,10 +6,9 @@ I build AI systems and Python backends, and take ownership of the architecture a
 
 ## Recently built
 
-- **[Kancha PM](https://github.com/maazbin/kancha-pm):** Private project-management desk for coding agents, with Jira/GitHub handoffs, source evidence, and delivery analytics.
-- **[JobPilot](https://github.com/maazbin/jobpilot):** MCP browser execution, logged-in workflows, durable job history, and failure evidence.
-- **[Creator Runbook](https://github.com/maazbin/creator-runbook):** Agent skill and production workflow for filmmaking from briefs to platform-ready masters.
-- **[Filmcraft](https://github.com/maazbin/filmcraft-skill):** Model-independent scripting and directing skill with Python/FFmpeg production examples.
+- **[Creator Runbook](https://github.com/maazbin/creator-runbook#browse-the-content-library)** takes a coding agent from a sourced brief to a finished film and platform-specific releases. The portfolio includes a screenshot of its local content library. The project incorporates the earlier [Filmcraft](https://github.com/maazbin/filmcraft-skill) scripting and directing workflow.
+- **[Kancha PM](https://github.com/maazbin/kancha-pm)** connects a developer’s Jira issues, GitHub reviews and handoffs in a local project desk.
+- **[JobPilot](https://github.com/maazbin/jobpilot)** gives coding agents browser tools, persistent application history and records of failed steps.
 
 ## What this site shows
 
