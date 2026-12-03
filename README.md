@@ -6,7 +6,7 @@ I build AI systems and Python backends, and take ownership of the architecture a
 
 ## Recently built
 
-- **[Creator Runbook](https://github.com/maazbin/creator-runbook#browse-the-content-library)** takes a coding agent from a sourced brief to a finished film and platform-specific releases. The portfolio includes a screenshot of its local content library. The project incorporates the earlier [Filmcraft](https://github.com/maazbin/filmcraft-skill) scripting and directing workflow.
+- **[Creator Runbook](https://github.com/maazbin/creator-runbook#browse-the-content-library)** takes a coding agent from a sourced brief to a finished film and platform-specific releases. The portfolio features a frame from its Last Train animation and links to the local studio walkthrough. The project incorporates the earlier [Filmcraft](https://github.com/maazbin/filmcraft-skill) scripting and directing workflow.
 - **[Kancha PM](https://github.com/maazbin/kancha-pm)** connects a developer’s Jira issues, GitHub reviews and handoffs in a local project desk.
 - **[JobPilot](https://github.com/maazbin/jobpilot)** gives coding agents browser tools, persistent application history and records of failed steps.
 
@@ -25,7 +25,7 @@ A static site deployed from this repository through **GitHub Pages**.
 
 - `index.html`: content, semantics, search and social-sharing metadata.
 - `styles.css`: responsive styling and typography.
-- `motion.js`: video playback and scroll interactions, with reduced-motion support.
+- `motion.js`: interactive contour animation for three workflows, with manual playback and reduced-motion support.
 - `images/`: real product captures and social-sharing artwork.
 - `.github/workflows/visual-qa.yml`: desktop, tablet, and mobile layout checks.
 - `.github/workflows/capture-site-previews.yml`: captures current product-site images.
