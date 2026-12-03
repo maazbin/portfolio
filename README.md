@@ -25,7 +25,7 @@ A static site deployed from this repository through **GitHub Pages**.
 
 - `index.html`: content, semantics, search and social-sharing metadata.
 - `styles.css`: responsive styling and typography.
-- `motion.js`: interactive contour animation for three workflows, with manual playback and reduced-motion support.
+- `motion.js`: scroll-linked project transitions, with static layouts for reduced motion and short screens.
 - `images/`: real product captures and social-sharing artwork.
 - `.github/workflows/visual-qa.yml`: desktop, tablet, and mobile layout checks.
 - `.github/workflows/capture-site-previews.yml`: captures current product-site images.
