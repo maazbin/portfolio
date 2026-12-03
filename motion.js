@@ -1,3 +1,17 @@
+const introCover = document.querySelector("[data-intro-play]");
+introCover.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const player = document.createElement("iframe");
+  player.title = "Maaz Bin Mustaqeem’s video introduction";
+  player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  player.allowFullscreen = true;
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  player.src = "https://www.youtube-nocookie.com/embed/WBjUWPSJlfQ?autoplay=1&playsinline=1";
+  introCover.replaceWith(player);
+  player.focus();
+});
+
 // The three studies share a renderer. Each one has its own fold, palette and handoff.
 const studies = [
   {caption: "Ticket + pull request → Handoff history → Next action", hue: 148, twist: 1.12, folds: 3},
