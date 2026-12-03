@@ -35,11 +35,20 @@ jobs:
                   errors=[]
                   page.on('pageerror',lambda error:errors.append(str(error)))
                   page.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded',timeout=30000)
-                  page.locator('.workflow-stage.drawn').wait_for()
-                  assert page.get_by_role('button',name='Play motion').is_visible()
-                  page.get_by_role('button',name='Creator Runbook',exact=True).click()
-                  assert 'Reviewed cut' in page.locator('#flow-caption').inner_text()
-                  page.get_by_role('button',name='Kancha PM',exact=True).click()
+                  scenes=page.locator('.project-scene')
+                  assert scenes.count()==3
+                  assert page.locator('footer .social-links a').count()==6
+                  assert page.locator('.scene-stack.can-pin').count()==0
+                  page.emulate_media(reduced_motion='no-preference')
+                  page.locator('.scene-stack.can-pin').wait_for()
+                  offset=page.locator('.scene-stack').evaluate('e => e.getBoundingClientRect().top + scrollY')
+                  header=page.locator('header').bounding_box()['height']
+                  page.evaluate('y => scrollTo(0,y)',offset-header+(h-header)*0.55)
+                  page.wait_for_function("parseFloat(getComputedStyle(document.querySelector('.project-scene')).getPropertyValue('--covered')) > 0.3")
+                  assert abs(scenes.first.bounding_box()['y']-header)<3
+                  page.evaluate('window.scrollTo(0,0)')
+                  page.wait_for_function("parseFloat(getComputedStyle(document.querySelector('.project-scene')).getPropertyValue('--covered')) < 0.01")
+                  page.emulate_media(reduced_motion='reduce')
                   # Make below-the-fold images load before asserting they exist.
                   page.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(e => e.loading='eager')")
                   page.wait_for_function("Array.from(document.images).filter(e => e.getAttribute('src')?.startsWith('images/')).every(e => e.complete && e.naturalWidth > 0)",timeout=20000)
@@ -53,7 +62,7 @@ jobs:
                       width:innerWidth,
                       documentWidth:document.documentElement.scrollWidth,
                       hero:b('.hero'),
-                      study:b('.system-preview'),
+                      study:b('.scene-stack'),
                       intro:b('.intro-video'),
                       headline:b('h1'),
                       firstProject:b('.case'),
@@ -64,7 +73,7 @@ jobs:
                   }""")
                   print(label,json.dumps(info),flush=True)
                   assert info['documentWidth']<=w+2, f'horizontal overflow at {label}'
-                  assert info['study']['width']>150,'workflow study not displayed'
+                  assert info['study']['width']>150,'project scenes not displayed'
                   assert info['intro']['top']<h*.70 and info['intro']['top']<info['study']['top'], f'intro below initial focus at {label}'
                   if label=='mobile': assert info['intro']['top']<info['headline']['top']
                   page.locator('[data-intro-play]').click()
