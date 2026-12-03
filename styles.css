@@ -65,7 +65,7 @@ h2 {font:700 clamp(2.7rem,5vw,5.4rem)/.95 var(--display)}
 .scene-media {min-width:0}
 .scene-window {background:color-mix(in srgb,var(--tone),black 15%);overflow:hidden;border:1px solid color-mix(in srgb,var(--tone),var(--fg) 30%)}
 .scene-window img {width:100%;aspect-ratio:16/10;object-fit:contain}
-#creator-runbook .scene-window img {height:auto;object-fit:contain}
+#creator-runbook .scene-window img {object-fit:cover}
 .can-pin .scene-window img {transform:scale(calc(1 + var(--covered) * .095))}
 .scene-media figcaption {margin-top:10px;color:var(--faint)}
 .block {padding-block:clamp(42px,6vw,88px)}
