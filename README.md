@@ -50,3 +50,7 @@ Commits to `main` trigger GitHub Pages. Verify the deployment and visual QA chec
 ## Contact
 
 [Portfolio](https://maazbin.github.io/portfolio/) · [GitHub](https://github.com/maazbin) · [LinkedIn](https://www.linkedin.com/in/maaz-bin-mustaqeem-34990b194/) · [Upwork](https://www.upwork.com/freelancers/~01d356fcc8c8e07e51) · [Email](mailto:maaz.mstqm@gmail.com)
+
+## Editorial design system
+
+`design.css` defines the shared neutral palette, typography, destination cards and responsive layouts. The homepage routes visitors to automation, products, skills, creative, learning, about and contact pages. The site remains static and requires no build step.
