@@ -17,7 +17,10 @@ I build AI systems and Python backends, and take ownership of the architecture a
 - **[Cerebra](https://jambits.io/cerebra/):** Past multimodal document intelligence project with agent workflows and human review; the original app is retired and the page is an archived demo.
 - **Client work:** An AI legal MVP delivered through Upwork, with a publicly visible client review.
 
-This site is intentionally about the problems, decisions, and outcomes, not an exhaustive résumé.
+The site connects client needs to relevant evidence: workflow automation, AI product engineering and custom agent skills. It includes a visible client delivery example, a dedicated Runbook ecosystem section, content channels, workshop enquiries and a structured project enquiry email. Studio and Brand Runbook are explicitly described as prototypes.
+
+- [Runbook Studio](https://github.com/maazbin/runbook-studio): research, launch and growth skills with a bilingual example.
+- [Brand Runbook](https://github.com/maazbin/brand-runbook): reusable brand contract and editable concept assets.
 
 ## How it works
 
