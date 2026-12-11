@@ -54,3 +54,7 @@ Commits to `main` trigger GitHub Pages. Verify the deployment and visual QA chec
 ## Editorial design system
 
 `design.css` defines the shared neutral palette, typography, destination cards and responsive layouts. The homepage routes visitors to automation, products, skills, creative, learning, about and contact pages. The site remains static and requires no build step.
+
+## Recognition
+
+Led end-to-end engineering of [Xyova](https://xyova.com/), winner of Best AI Product in Education, Global AI Impact Awards 2026 (Pakistan Edition). Product/team award.
